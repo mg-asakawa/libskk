@@ -27,6 +27,26 @@ dictionary (void)
 }
 
 static void
+shortcut_pass_through (void)
+{
+  SkkContext *context = create_context (FALSE, TRUE);
+  SkkKeyEvent *key = skk_key_event_new (NULL, ' ', SKK_MODIFIER_TYPE_SHIFT_MASK);
+
+  g_assert_true (skk_context_process_key_events (context, "A i"));
+  g_assert_cmpstr (skk_context_get_preedit (context), ==, "▽あい");
+  g_assert_false (skk_context_process_key_event (context, key));
+  g_assert_cmpstr (skk_context_get_preedit (context), ==, "▽あい");
+  g_assert_true (skk_context_process_key_events (context, "SPC"));
+  g_assert_cmpstr (skk_context_get_preedit (context), ==, "▼愛");
+
+  g_assert_false (skk_context_process_key_event (context, key));
+  g_assert_cmpstr (skk_context_get_preedit (context), ==, "▼愛");
+
+  g_object_unref (key);
+  g_object_unref (context);
+}
+
+static void
 basic (void)
 {
   SkkContext *context = create_context (TRUE, TRUE);
@@ -102,5 +122,6 @@ main (int argc, char **argv) {
   g_test_add_func ("/libskk/context/dictionary",
                    dictionary);
   g_test_add_func ("/libskk/context/basic", basic);
+  g_test_add_func ("/libskk/context/shortcut-pass-through", shortcut_pass_through);
   return g_test_run ();
 }
