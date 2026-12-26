@@ -25,3 +25,8 @@ TAGS
 /missing
 /stamp-h1
 /test-driver
+
+# makepkg
+/src/
+/pkg/
+/*.pkg.tar.*
