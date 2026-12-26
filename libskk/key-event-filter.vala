@@ -60,8 +60,11 @@ namespace Skk {
             // ignore key release event
             if ((key.modifiers & ModifierType.RELEASE_MASK) != 0)
                 return null;
-            // clear shift mask
-            key.modifiers &= ~ModifierType.SHIFT_MASK;
+            // For printable characters, Shift is already reflected in
+            // key.code. Preserve Shift on Space and non-printable keys so
+            // application shortcuts such as Shift+Space can pass through.
+            if (key.code > 0x20)
+                key.modifiers &= ~ModifierType.SHIFT_MASK;
             return key;
         }
     }

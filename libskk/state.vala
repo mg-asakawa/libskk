@@ -703,6 +703,10 @@ namespace Skk {
                                                   ref KeyEvent key)
         {
             var command = state.lookup_key (key);
+
+            // An unmapped modified key belongs to the application.
+            if (command == null && key.modifiers != 0)
+                return false;
             if (command == "abort" ||
                 command == "abort-to-latin" ||
                 command == "abort-to-latin-unhandled") {
@@ -752,6 +756,10 @@ namespace Skk {
                                                   ref KeyEvent key)
         {
             var command = state.lookup_key (key);
+
+            // An unmapped modified key belongs to the application.
+            if (command == null && key.modifiers != 0)
+                return false;
             if (command == "abort" ||
                 command == "abort-to-latin" ||
                 command == "abort-to-latin-unhandled") {
@@ -832,6 +840,10 @@ namespace Skk {
                                                   ref KeyEvent key)
         {
             var command = state.lookup_key (key);
+
+            // An unmapped modified key belongs to the application.
+            if (command == null && key.modifiers != 0)
+                return false;
 
             // if no command nor code is assigned to key, we can't proceed
             if (command == null && key.code == 0)
@@ -1075,6 +1087,10 @@ namespace Skk {
                                                   ref KeyEvent key)
         {
             var command = state.lookup_key (key);
+
+            // An unmapped modified key belongs to the application.
+            if (command == null && key.modifiers != 0)
+                return false;
 
             // if no command nor code is assigned to key, we can't proceed
             if (command == null && key.code == 0)
